@@ -10,13 +10,14 @@ namespace RabbitMqExample.publisher
         static void Main(string[] args)
         {
             var connectionFactory = new ConnectionFactory();
-            connectionFactory.Uri = new Uri("amqps://xengmkyj:Gwh9I1WRT4pVPA9SEiv_u7QSRu2RjcHa@woodpecker.rmq.cloudamqp.com/xengmkyj");
+            connectionFactory.Uri = new Uri("PUT YOUR AMQB URL");
 
             using var connection = connectionFactory.CreateConnection();
 
             var channel = connection.CreateModel();
 
-            channel.QueueDeclare("hello-queue", true, false, false);
+            // Exchange-Declaration
+            channel.ExchangeDeclare("logs-fanout", durable:true,type:ExchangeType.Fanout);
 
             Enumerable.Range(1, 50).ToList().ForEach(
                 x =>
@@ -25,7 +26,7 @@ namespace RabbitMqExample.publisher
 
                     var messageBody = Encoding.UTF8.GetBytes(message);
 
-                    channel.BasicPublish(string.Empty, "hello-queue", null, messageBody);
+                    channel.BasicPublish("logs-fanout", "", null, messageBody);
 
                     Console.WriteLine($"Publisher Sent Message: {message} ");
                 }
