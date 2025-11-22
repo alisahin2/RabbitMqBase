@@ -12,8 +12,7 @@ namespace RabbitMqExample.subscriber
         static void Main(string[] args)
         {
             var connectionFactory = new ConnectionFactory();
-            //connectionFactory.Uri = new Uri("PUT YOUR AMQB URL");
-            connectionFactory.Uri = new Uri("amqps://xengmkyj:Gwh9I1WRT4pVPA9SEiv_u7QSRu2RjcHa@woodpecker.rmq.cloudamqp.com/xengmkyj");
+            connectionFactory.Uri = new Uri("PUT YOUR AMQB URL");
 
             using var connection = connectionFactory.CreateConnection();
             var channel = connection.CreateModel();
