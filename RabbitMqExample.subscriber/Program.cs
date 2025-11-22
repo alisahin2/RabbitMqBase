@@ -11,16 +11,20 @@ namespace RabbitMqExample.subscriber
         static void Main(string[] args)
         {
             var connectionFactory = new ConnectionFactory();
-            connectionFactory.Uri = new Uri("amqps://xengmkyj:Gwh9I1WRT4pVPA9SEiv_u7QSRu2RjcHa@woodpecker.rmq.cloudamqp.com/xengmkyj");
+            connectionFactory.Uri = new Uri("PUT YOUR AMQB URL");
 
             using var connection = connectionFactory.CreateConnection();
 
             var channel = connection.CreateModel();
-            channel.BasicQos(0, 10, false); 
+            var randomQueueName = channel.QueueDeclare().QueueName;
+            channel.QueueBind(randomQueueName, "logs-fanout", "", null);
+            channel.BasicQos(0, 1, false); 
 
             var subscriber = new EventingBasicConsumer(channel);
 
-            channel.BasicConsume("hello-queue", false, subscriber);
+            channel.BasicConsume(randomQueueName, false, subscriber);
+
+            Console.WriteLine("Logs listening...");
 
             subscriber.Received += (object sender, BasicDeliverEventArgs e) =>
             {
